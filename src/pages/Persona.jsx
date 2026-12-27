@@ -1,7 +1,7 @@
 import Nav from '../components/Nav';
 import profilePic from '../assets/image.jpg';
 import resumePdf from '/resume.pdf';
-import { FaNode, FaReact, FaJava, FaFile, FaCoffee } from "react-icons/fa";
+import { FaReact, FaJava, FaFile, FaCoffee } from "react-icons/fa";
 import {
     SiFastapi,
     SiJavascript,
@@ -11,20 +11,20 @@ import {
     SiGithub,
     SiLinkedin,
     SiLeetcode,
-    SiMysql,
+    SiNextdotjs,
 } from 'react-icons/si';
 import { ArrowUpRight, Code, Terminal, FileText, Download, Mail} from 'lucide-react';
 
 const techStack = [
+    { name: 'C++', icon: Code },
     { name: 'Python', icon: SiPython },
     { name: 'FastAPI', icon: SiFastapi },
     { name: 'JavaScript', icon: SiJavascript },
     { name: 'TypeScript', icon: SiTypescript },
     { name: 'Java', icon: FaJava },
     { name: 'React', icon: FaReact },
-    { name: 'Node.js', icon: FaNode },
+    { name: 'Next.js', icon: SiNextdotjs },
     { name: 'Tailwind CSS', icon: SiTailwindcss },
-    { name: 'MySQL', icon: SiMysql},
     { name: 'GitHub', icon: SiGithub },
 ];
 
@@ -58,7 +58,7 @@ const Persona = () => {
                     # Aiman Fazal
                   </p>
                   <p className="font-mono-code text-[10px] sm:text-xs text-zinc-500">
-                    Developer • Builder
+                    CS Undergraduate · Developer
                   </p>
                 </div>
               </div>
@@ -117,13 +117,14 @@ const Persona = () => {
                 </div>
 
                 <p className="text-zinc-300 text-xs sm:text-sm lg:text-[15px] leading-relaxed font-sans">
-                  I'm a developer with a deep passion for building clean,
-                  performant, and user-focused digital experiences.
+                  I'm a Computer Science undergraduate focused on full-stack
+                  development, AI applications, and open source. I build with
+                  Next.js, TypeScript, and Python.
                 </p>
                 <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed font-sans">
-                  I love clean code, elegant typography, modern developer
-                  tooling, and self-hosted software where you own your data.
-                  Always learning and exploring new technologies.
+                  I'm Tech Lead at GDG on Campus, BCE Patna, a Bytes.io coding
+                  club member, and an open-source contributor with 10+ successful
+                  pull requests.
                 </p>
 
                 {/* Actions: Download Resume & Buy Me A Chai */}

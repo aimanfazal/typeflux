@@ -7,7 +7,7 @@
     --crt-border: #252b27;
     --crt-border-bright: #39423b;
     --crt-amber: #ff9d16;
-    --crt-pink: #ed4c91;
+    --crt-cyan: #38cddd;
     --crt-muted: #97a19a;
 }
 
@@ -421,8 +421,8 @@ a:focus-visible,
 .achievement-row:nth-child(3) .achievement-meter i:nth-child(-n + 3) { background: #ee6175; }
 
 .journey-view .journey-education {
-    border-color: rgba(237, 76, 145, 0.4) !important;
-    background: linear-gradient(145deg, rgba(237, 76, 145, 0.055), rgba(11, 14, 12, 0.94) 44%) !important;
+    border-color: rgba(56, 205, 221, 0.4) !important;
+    background: linear-gradient(145deg, rgba(56, 205, 221, 0.055), rgba(11, 14, 12, 0.94) 44%) !important;
 }
 
 .journey-view .education-entry { padding-block: 2px; }
@@ -435,13 +435,13 @@ a:focus-visible,
 .journey-view .education-entry > * + * { margin-top: 6px !important; }
 
 .journey-view .achievement-feature {
-    border-color: rgba(237, 76, 145, 0.55) !important;
-    background: linear-gradient(120deg, rgba(237, 76, 145, 0.075), rgba(12, 15, 13, 0.82) 54%) !important;
+    border-color: rgba(56, 205, 221, 0.55) !important;
+    background: linear-gradient(120deg, rgba(56, 205, 221, 0.075), rgba(12, 15, 13, 0.82) 54%) !important;
 }
 
 .journey-view .achievement-feature:hover {
-    border-color: var(--crt-pink) !important;
-    box-shadow: 0 0 22px rgba(237, 76, 145, 0.09);
+    border-color: var(--crt-cyan) !important;
+    box-shadow: 0 0 22px rgba(56, 205, 221, 0.09);
 }
 
 .journey-view .education-grade {
@@ -451,17 +451,25 @@ a:focus-visible,
 }
 
 .persona-view .identity-card {
-    border-color: rgba(70, 82, 73, 0.58) !important;
-    background: linear-gradient(155deg, rgba(20, 25, 21, 0.94), rgba(9, 11, 10, 0.92)) !important;
+    position: relative;
+    border-color: rgba(255, 157, 22, 0.26) !important;
+    background: linear-gradient(145deg, rgba(25, 22, 16, 0.96), rgba(9, 12, 10, 0.96) 62%) !important;
+    box-shadow: inset 0 1px rgba(255, 190, 95, 0.08), 0 14px 42px rgba(0, 0, 0, 0.24);
 }
 
 .persona-view .crt-card {
-    border-color: rgba(53, 63, 56, 0.72) !important;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+    border-color: rgba(65, 76, 67, 0.78) !important;
+    background: linear-gradient(145deg, rgba(16, 20, 17, 0.96), rgba(9, 12, 10, 0.94)) !important;
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.025), 0 10px 30px rgba(0, 0, 0, 0.2);
     border-radius: 0;
 }
 
 .persona-view .identity-card { border-radius: 0; }
+
+.persona-view .identity-card h1 {
+    color: #ffc266;
+    text-shadow: 0 0 18px rgba(255, 157, 22, 0.18);
+}
 
 .persona-view .persona-box {
     box-sizing: border-box;
@@ -498,8 +506,19 @@ a:focus-visible,
 }
 
 .persona-view .identity-photo {
-    border-color: #49544b !important;
-    box-shadow: 0 0 24px rgba(255, 157, 22, 0.06);
+    border-color: rgba(56, 205, 221, 0.72) !important;
+    background: linear-gradient(135deg, rgba(56, 205, 221, 0.2), rgba(255, 157, 22, 0.1)) !important;
+    box-shadow: 0 0 0 3px rgba(56, 205, 221, 0.045), 0 0 28px rgba(255, 157, 22, 0.11);
+}
+
+.persona-view .persona-social-box {
+    height: 28px;
+    border: 0;
+    background: transparent;
+}
+
+.persona-view .persona-social-box:hover {
+    color: #ffc266;
 }
 
 .persona-view .stack-tile {
@@ -515,6 +534,12 @@ a:focus-visible,
 .persona-view .action-button:hover {
     border-color: var(--crt-amber) !important;
     color: #ffe0ae !important;
+    box-shadow: 0 0 14px rgba(255, 157, 22, 0.1);
+}
+
+.persona-view :is(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--crt-amber);
+    outline-offset: 3px;
 }
 
 @media (max-width: 520px) {
@@ -575,15 +600,16 @@ a:focus-visible,
 
 @media (min-width: 900px) {
     .journey-view {
-        height: 100dvh;
+        height: auto;
         min-height: 100dvh;
-        overflow: hidden;
+        overflow-x: clip;
+        overflow-y: visible;
     }
 
     .journey-view main {
         display: flex;
-        min-height: 0;
-        flex: 1;
+        min-height: auto;
+        flex: 1 0 auto;
         align-items: center;
     }
 

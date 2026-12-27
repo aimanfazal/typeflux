@@ -8,23 +8,31 @@ const experiences = [
         period: "Dec 2025 – Jan 2026",
         location: "Remote / India",
         points: [
-            "Developed and optimized responsive web pages using modern web technologies.",
-            "Built and customized UI components to improve overall user engagement and experience.",
-            "Tested and debugged web applications across multiple screen sizes and browsers.",
-            "Collaborated on frontend deployment and production readiness."
+            "Developed responsive web pages using HTML, CSS, JavaScript, and Bootstrap.",
+            "Built an interactive Simon Says memory game with dynamic sequences, event-driven gameplay, score tracking, and a responsive UI."
         ],
-        tags: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "Git"]
+        tags: ["HTML", "CSS", "JavaScript", "Bootstrap"]
+    },
+    {
+        role: "Google Cloud Study Jam ’25",
+        company: "GDG on Campus, BCE Patna",
+        period: "2025",
+        location: "Patna, India",
+        points: [
+            "Completed hands-on labs in Google Cloud fundamentals and GenAI application development using Gemini."
+        ],
+        tags: ["Google Cloud", "Gemini", "GenAI"]
     }
 ];
 
 const education = [
     {
-        degree: "Bachelor of Technology in Computer Science & Engineering",
+        degree: "Bachelor of Engineering in Computer Science and Engineering",
         institution: "Bakhtiyarpur College of Engineering",
         location: "Patna, India",
         period: "2024 – 2028",
         grade: "CGPA: 8.8 / 10",
-        highlights: "Data Structures & Algorithms, Object-Oriented Programming, Operating Systems"
+        highlights: "Data Structures and Algorithms, OOP, DBMS, SQL, Operating Systems"
     },
     {
         degree: "Higher Secondary (Class XII - PCM)",
@@ -32,22 +40,21 @@ const education = [
         location: "Bhagalpur, India",
         period: "2021 – 2023",
         grade: "Percentage: 89.4%",
-        highlights: "Physics, Chemistry, Mathematics, Computer Science"
     }
 ];
 
 const achievements = [
     {
-        title: "Smart India Hackathon 2025",
-        desc: "Participated and collaborated in a team to build and present an innovative software solution."
+        title: "200+ DSA Problems Solved",
+        desc: "Solved 200+ problems on LeetCode and GeeksforGeeks using C++."
     },
     {
-        title: "50+ DSA Problems Solved",
-        desc: "Solved 50+ data structures & algorithms challenges across LeetCode with C++ & Python."
+        title: "Open Source · OSCI ’26",
+        desc: "Contributed to open-source projects with 10+ successful pull requests."
     },
     {
-        title: "Certifications",
-        desc: "Data Structures & Algorithms (CodeHelp) • Full Stack Web Development (Apna College)"
+        title: "Leadership & Community",
+        desc: "Tech Lead at GDG on Campus, BCE Patna; member of the Bytes.io college coding club. Also participated in Smart India Hackathon 2025."
     }
 ];
 
@@ -80,9 +87,9 @@ const Journey = () => {
                                                 <h3 className="font-pixel text-base sm:text-lg text-white tracking-wide">
                                                     {exp.role}
                                                 </h3>
-                                                <div className="flex items-center gap-1.5 text-xs text-zinc-400 font-mono-code mt-0.5">
-                                                    <Building2 size={12} className="text-zinc-500 shrink-0" />
-                                                    <span>{exp.company}</span>
+                                                <div className="journey-title-row flex items-center gap-1.5 mt-1">
+                                                    <Building2 size={12} className="text-amber-400/80 shrink-0" />
+                                                    <span className="journey-title font-pixel text-sm sm:text-base text-zinc-200 tracking-wide">{exp.company}</span>
                                                 </div>
                                             </div>
                                             <div className="flex flex-row sm:flex-col sm:items-end gap-2 sm:gap-0 font-mono-code text-[11px] text-zinc-500">
@@ -172,21 +179,22 @@ const Journey = () => {
                                         </div>
 
                                         <div>
-                                            <h3 className="font-pixel text-sm sm:text-base text-white tracking-wide">
+                                            <p className="font-mono-code text-[11px] text-zinc-500">
                                                 {edu.degree}
-                                            </h3>
-                                            <p className="font-mono-code text-xs text-zinc-400 pt-0.5">
-                                                {edu.institution}
                                             </p>
+                                            <h3 className="journey-title font-pixel text-sm sm:text-base text-white tracking-wide pt-0.5">
+                                                {edu.institution}
+                                            </h3>
                                             <p className="font-mono-code text-[11px] text-zinc-600">
                                                 {edu.location}
                                             </p>
                                         </div>
-
-                                        <p className="text-xs text-zinc-400 font-sans pt-1 leading-relaxed">
-                                            <span className="text-zinc-500 font-mono-code text-[11px]">Focus: </span>
-                                            {edu.highlights}
-                                        </p>
+                                        {edu.highlights && (
+                                            <p className="text-xs text-zinc-400 font-sans pt-1 leading-relaxed">
+                                                <span className="text-zinc-500 font-mono-code text-[11px]">Focus: </span>
+                                                {edu.highlights}
+                                            </p>
+                                        )}
                                     </div>
                                 ))}
                             </div>
