@@ -12,7 +12,7 @@ const projectImages = import.meta.glob('../assets/*.{jpg,jpeg,png,webp}', {
 
 const Project = () => {
     const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
-    const touchStartY = useRef(null);
+    const touchStart = useRef(null);
 
     const projects = projectsData.map((projectData) => ({
         ...projectData,
@@ -43,36 +43,41 @@ const Project = () => {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [selectedProjectIndex]);
 
-    // Touch swipe navigation (vertical swipe)
-    useEffect(() => {
-        const handleTouchStart = (e) => {
-            touchStartY.current = e.touches[0].clientY;
-        };
-        const handleTouchEnd = (e) => {
-            if (touchStartY.current === null) return;
-            const deltaY = e.changedTouches[0].clientY - touchStartY.current;
-            if (Math.abs(deltaY) > 40) {
-                if (deltaY < 0) {
-                    // swipe up -> next project
-                    handleSwitchProject((selectedProjectIndex + 1) % projectsData.length);
-                } else {
-                    // swipe down -> prev project
-                    handleSwitchProject((selectedProjectIndex - 1 + projectsData.length) % projectsData.length);
-                }
-            }
-            touchStartY.current = null;
-        };
+    const handleTouchStart = (event) => {
+        const target = event.target;
+        if (event.touches.length !== 1 || target.closest?.('button, a, .project-tags')) {
+            touchStart.current = null;
+            return;
+        }
 
-        window.addEventListener('touchstart', handleTouchStart, { passive: true });
-        window.addEventListener('touchend', handleTouchEnd, { passive: true });
-        return () => {
-            window.removeEventListener('touchstart', handleTouchStart);
-            window.removeEventListener('touchend', handleTouchEnd);
+        touchStart.current = {
+            x: event.touches[0].clientX,
+            y: event.touches[0].clientY,
         };
-    }, [selectedProjectIndex]);
+    };
+
+    const handleTouchEnd = (event) => {
+        if (!touchStart.current) return;
+
+        const deltaX = event.changedTouches[0].clientX - touchStart.current.x;
+        const deltaY = event.changedTouches[0].clientY - touchStart.current.y;
+        touchStart.current = null;
+
+        if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+        if (deltaX < 0) {
+            handleSwitchProject((selectedProjectIndex + 1) % projectsData.length);
+        } else {
+            handleSwitchProject((selectedProjectIndex - 1 + projectsData.length) % projectsData.length);
+        }
+    };
 
     return (
-        <div className="w-full flex flex-col items-center py-0 select-none">
+        <div
+          className="w-full flex flex-col items-center py-0 select-none"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
         {/* Top Toolbar: Project Index & Title */}
         <div className="project-toolbar w-full max-w-4xl flex justify-between items-center mb-3 font-mono-code text-[11px] text-zinc-500 px-1">
           <div className="flex items-center gap-2">
