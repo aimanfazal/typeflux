@@ -34,7 +34,6 @@ body::before {
     background-position: center, 0 0, center, center, center;
     opacity: var(--bg-opacity, 0.82);
     transition: opacity 700ms ease;
-    animation: scanline-drift 16s linear infinite;
     z-index: -1;
 }
 
@@ -45,11 +44,6 @@ body::after {
     pointer-events: none;
     z-index: 20;
     background: radial-gradient(ellipse at center, transparent 56%, rgba(0, 0, 0, 0.28));
-}
-
-@keyframes scanline-drift {
-    from { background-position: center, 0 0, center, center, center; }
-    to { background-position: center, 0 16px, center, center, center; }
 }
 
 button,
@@ -783,5 +777,5 @@ body::-webkit-scrollbar,
 }
 
 .page-transition {
-    animation: pageFadeIn 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    animation: pageFadeIn 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
