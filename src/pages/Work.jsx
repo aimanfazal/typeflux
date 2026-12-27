@@ -1,9 +1,9 @@
 import Nav from '../components/Nav';
 import Project from '../components/Project';
 
-const Projects = () => {
+const Work = () => {
     return (
-        <div className="relative h-dvh text-white flex flex-col pt-3 pb-3 px-4 sm:pt-4 sm:pb-4 sm:px-10 md:pt-4 md:pb-5 md:px-12 overflow-hidden">
+        <div className="projects-view view-shell relative h-dvh text-white flex flex-col pt-3 pb-3 px-4 sm:pt-4 sm:pb-4 sm:px-10 md:pt-4 md:pb-5 md:px-12 overflow-hidden">
             {/* Top Navigation */}
             <Nav />
 
@@ -21,4 +21,4 @@ const Projects = () => {
     );
 };
 
-export default Projects;
+export default Work;

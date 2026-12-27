@@ -53,7 +53,7 @@ const achievements = [
 
 const Journey = () => {
     return (
-        <div className="relative min-h-screen text-white flex flex-col justify-between pt-3 pb-3 px-4 sm:pt-4 sm:pb-4 sm:px-10 md:pt-4 md:pb-5 md:px-12 overflow-x-hidden select-none hide-scrollbar">
+        <div className="journey-view view-shell relative min-h-screen text-white flex flex-col justify-between pt-3 pb-3 px-4 sm:pt-4 sm:pb-4 sm:px-10 md:pt-4 md:pb-5 md:px-12 overflow-x-hidden select-none hide-scrollbar">
             {/* Top Navigation */}
             <Nav />
 
@@ -63,8 +63,8 @@ const Journey = () => {
                     {/* Left Column: Experience & Achievements (col-span-7) */}
                     <div className="md:col-span-7 space-y-4 sm:space-y-6">
                         {/* Experience Card */}
-                        <div className="border border-zinc-900 bg-[#0a0a0a]/90 backdrop-blur-sm p-6 sm:p-8 flex flex-col space-y-6">
-                            <div className="flex items-center justify-between border-b border-zinc-900 pb-3">
+                        <div className="crt-card journey-experience border border-zinc-900 bg-[#0a0a0a]/90 backdrop-blur-sm p-6 sm:p-8 flex flex-col space-y-6">
+                            <div className="journey-section-heading flex items-center justify-between border-b border-zinc-900 pb-3">
                                 <div className="flex items-center gap-2 text-zinc-400 font-mono-code text-xs">
                                     <Briefcase size={14} className="text-zinc-500" />
                                     <span>// experience</span>
@@ -72,9 +72,9 @@ const Journey = () => {
                                 <span className="font-mono-code text-[11px] text-zinc-600">work history</span>
                             </div>
 
-                            <div className="space-y-6">
+                            <div className="experience-list space-y-6">
                                 {experiences.map((exp, idx) => (
-                                    <div key={idx} className="space-y-3">
+                                    <div key={idx} className="experience-entry space-y-3">
                                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                                             <div>
                                                 <h3 className="font-pixel text-base sm:text-lg text-white tracking-wide">
@@ -119,8 +119,8 @@ const Journey = () => {
                         </div>
 
                         {/* Achievements & Highlights Card */}
-                        <div className="border border-zinc-900 bg-[#0a0a0a]/90 backdrop-blur-sm p-6 sm:p-8 flex flex-col space-y-4">
-                            <div className="flex items-center justify-between border-b border-zinc-900 pb-3">
+                        <div className="crt-card journey-highlights border border-zinc-900 bg-[#0a0a0a]/90 backdrop-blur-sm p-6 sm:p-8 flex flex-col space-y-4">
+                            <div className="journey-section-heading flex items-center justify-between border-b border-zinc-900 pb-3">
                                 <div className="flex items-center gap-2 text-zinc-400 font-mono-code text-xs">
                                     <Award size={14} className="text-zinc-500" />
                                     <span>// highlights & achievements</span>
@@ -131,14 +131,13 @@ const Journey = () => {
                                 {achievements.map((item, idx) => (
                                     <div
                                         key={idx}
-                                        className="border border-zinc-900 bg-[#0d0d0d] p-3 flex flex-col gap-1 hover:border-zinc-800 transition-colors"
+                                        className={`achievement-row border border-zinc-900 bg-[#0d0d0d] p-3 flex flex-col gap-1 hover:border-zinc-800 transition-colors ${idx === 0 ? 'achievement-feature' : ''}`}
                                     >
-                                        <span className="font-mono-code text-xs text-white font-medium">
-                                            {item.title}
-                                        </span>
-                                        <span className="text-xs text-zinc-400 font-sans leading-relaxed">
-                                            {item.desc}
-                                        </span>
+                                        <div className="achievement-row-heading">
+                                            <span className="font-mono-code text-xs text-white font-medium">{item.title}</span>
+                                            <span className="achievement-meter" aria-hidden="true">{Array.from({ length: 8 }, (_, segment) => <i key={segment} />)}</span>
+                                        </div>
+                                        <span className="text-xs text-zinc-400 font-sans leading-relaxed">{item.desc}</span>
                                     </div>
                                 ))}
                             </div>
@@ -147,8 +146,8 @@ const Journey = () => {
 
                     {/* Right Column: Education (col-span-5) */}
                     <div className="md:col-span-5 space-y-4 sm:space-y-6">
-                        <div className="border border-zinc-900 bg-[#0a0a0a]/90 backdrop-blur-sm p-6 sm:p-8 flex flex-col space-y-6">
-                            <div className="flex items-center justify-between border-b border-zinc-900 pb-3">
+                        <div className="crt-card journey-education border border-zinc-900 bg-[#0a0a0a]/90 backdrop-blur-sm p-6 sm:p-8 flex flex-col space-y-6">
+                            <div className="journey-section-heading flex items-center justify-between border-b border-zinc-900 pb-3">
                                 <div className="flex items-center gap-2 text-zinc-400 font-mono-code text-xs">
                                     <GraduationCap size={15} className="text-zinc-500" />
                                     <span>// education</span>
@@ -160,14 +159,14 @@ const Journey = () => {
                                 {education.map((edu, idx) => (
                                     <div
                                         key={idx}
-                                        className={`space-y-2 ${idx !== 0 ? 'pt-5 border-t border-zinc-900/80' : ''}`}
+                                        className={`education-entry space-y-2 ${idx !== 0 ? 'pt-5 border-t border-zinc-900/80' : ''}`}
                                     >
                                         <div className="flex items-center justify-between gap-2">
                                             <span className="font-mono-code text-[11px] text-zinc-500 flex items-center gap-1">
                                                 <Calendar size={11} className="text-zinc-600" />
                                                 {edu.period}
                                             </span>
-                                            <span className="font-mono-code text-[11px] text-amber-400/90 border border-amber-500/20 bg-amber-500/5 px-2 py-0.5 rounded">
+                                            <span className="education-grade font-mono-code text-[11px] text-amber-400/90 border border-amber-500/20 bg-amber-500/5 px-2 py-0.5 rounded">
                                                 {edu.grade}
                                             </span>
                                         </div>

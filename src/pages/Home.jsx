@@ -103,12 +103,12 @@ const Home = () => {
     const activeFont = FONT_STYLES[currentFontIndex];
 
     return (
-      <div className="relative w-full h-[100dvh] max-h-[100dvh] text-white flex flex-col justify-between p-3 sm:py-4 sm:px-10 md:px-12 overflow-hidden select-none">
+      <div className="home-view view-shell relative w-full h-[100dvh] max-h-[100dvh] text-white flex flex-col justify-between p-3 sm:py-4 sm:px-10 md:px-12 overflow-hidden select-none">
         <Nav />
 
         {/* Centre: cycling name + tagline */}
         <main className="w-full flex-1 flex flex-col items-center justify-center text-center my-auto z-10 min-h-0">
-          <p className="font-mono-code text-xs sm:text-sm text-zinc-400 mt-1 sm:mt-3 tracking-wider font-bold">
+          <p className="home-clock font-mono-code text-xs sm:text-sm text-zinc-400 mt-1 sm:mt-3 tracking-wider font-bold">
             [14:42]
           </p>
           <div
