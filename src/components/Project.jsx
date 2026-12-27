@@ -142,7 +142,7 @@ const Project = () => {
           </div>
 
           <div className="project-preview">
-            <img src={project.image} alt={`${project.title} preview`} />
+            <img src={project.image} alt={`${project.title} preview`} decoding="async" />
             <div className="project-preview-links">
               {project.demo && (
                 <a href={project.demo} target="_blank" rel="noopener noreferrer">
