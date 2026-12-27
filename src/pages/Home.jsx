@@ -42,7 +42,7 @@ const Home = () => {
     const [isBouncing, setIsBouncing] = useState(false);
     const { isPlaying, toggle } = useAudio();
 
-    // Cycle through fonts every 200ms
+    // Cycle through fonts without forcing frequent re-renders.
     useEffect(() => {
         const interval = setInterval(
             () => setCurrentFontIndex((i) => (i + 1) % FONT_STYLES.length),
