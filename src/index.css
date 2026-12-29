@@ -240,7 +240,7 @@ a:focus-visible,
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-    padding: 8px;
+    padding: 5px 18px 5px 5px;
     border: 0;
     background: transparent;
     color: #9aa69d;
@@ -554,7 +554,7 @@ a:focus-visible,
     .project-layout { grid-template-columns: minmax(0, 1fr); height: auto; gap: 9px; }
     .project-view-card { height: auto; min-height: 0; }
     .project-description { display: block; overflow: visible; -webkit-line-clamp: unset; }
-    .project-preview { min-height: 0; height: auto; }
+    .project-preview { min-height: 0; height: auto; padding: 14px 30px 20px 14px; }
     .project-preview img { height: auto; min-height: 0; flex: none; }
     .project-switcher { gap: 8px; margin-top: 10px; }
     .project-nav-button { font-size: 10px; }

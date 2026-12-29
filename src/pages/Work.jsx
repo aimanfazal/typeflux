@@ -8,12 +8,12 @@ const Work = () => {
             <Nav />
 
             {/* Main Projects Section */}
-            <main className="w-full flex-1 min-h-0 flex flex-col justify-center items-center py-2 sm:py-3">
+            <main className="w-full flex-1 min-h-0 flex flex-col justify-start items-start py-12 sm:py-16">
                 <Project />
             </main>
 
             {/* Bottom spacer / minimal status */}
-            <footer className="w-full shrink-0 flex justify-between items-center text-xs font-mono-code text-zinc-500 pt-2">
+            <footer className="w-full shrink-0 flex justify-between items-center text-xs font-mono-code text-zinc-500 pt-6 pb-2">
                 <span>// projects</span>
                 <span className="text-zinc-600">typeflux</span>
             </footer>

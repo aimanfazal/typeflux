@@ -141,8 +141,18 @@ const Project = () => {
             </div>
           </div>
 
-          <div className="project-preview">
-            <img src={project.image} alt={`${project.title} preview`} decoding="async" />
+          <div className="project-preview relative overflow-hidden">
+            {/* Next image behind: overlapping, scaled down ~12%, shifted right so 12-15% peeks out, with dark fade */}
+            {projects[(selectedProjectIndex + 1) % projects.length] && (
+              <img
+                src={projects[(selectedProjectIndex + 1) % projects.length].image}
+                alt={`${projects[(selectedProjectIndex + 1) % projects.length].title} preview`}
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-contain rounded-lg z-0 scale-[0.79] translate-x-[25%] translate-y-[12%] opacity-50 brightness-70 shadow-2xl pointer-events-none"
+              />
+            )}
+            {/* Current image on top */}
+            <img src={project.image} alt={`${project.title} preview`} decoding="async" className="relative w-full h-full object-contain rounded-lg z-10 shadow-lg" />
             <div className="project-preview-links">
               {project.demo && (
                 <a href={project.demo} target="_blank" rel="noopener noreferrer">
