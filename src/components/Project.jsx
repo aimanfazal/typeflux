@@ -73,11 +73,11 @@ const Project = () => {
     };
 
     return (
-        <div
-          className="w-full flex flex-col items-center py-0 select-none"
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
+      <div
+        className="w-full flex flex-col items-center py-0 select-none"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         {/* Top Toolbar: Project Index & Title */}
         <div className="project-toolbar w-full max-w-4xl flex justify-between items-center mb-3 font-mono-code text-[11px] text-zinc-500 px-1">
           <div className="flex items-center gap-2">
@@ -95,13 +95,11 @@ const Project = () => {
         {/* Main interactive project card */}
         <div className="project-layout w-full max-w-4xl">
           {/* Project details card */}
-          <div
-            className="project-view-card flex-1 border border-zinc-900 bg-[#0a0a0a]/95 backdrop-blur-sm p-5 sm:p-6 flex flex-col justify-between min-h-[300px] sm:min-h-[330px] relative overflow-hidden"
-          >
+          <div className="project-view-card flex-1 border border-zinc-900 bg-[#0a0a0a]/95 backdrop-blur-sm p-5 sm:p-6 flex flex-col justify-between min-h-[300px] sm:min-h-[330px] relative overflow-hidden">
             {/* Header: Title, Tags & In Dev Indicator */}
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <h2 className="text-3xl sm:text-4xl text-white font-pixel font-normal tracking-wide">
+                <h2 className="text-2xl sm:text-3xl text-white font-limelight font-normal">
                   {project.title}
                 </h2>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -121,7 +119,7 @@ const Project = () => {
               </div>
 
               {/* Description */}
-              <p className="project-description text-zinc-300 text-sm sm:text-base font-sans leading-relaxed">
+              <p className="project-description text-zinc-300 text-xs sm:text-base font-sans leading-relaxed">
                 {project.description}
               </p>
             </div>
@@ -145,22 +143,37 @@ const Project = () => {
             {/* Next image behind: overlapping, scaled down ~12%, shifted right so 12-15% peeks out, with dark fade */}
             {projects[(selectedProjectIndex + 1) % projects.length] && (
               <img
-                src={projects[(selectedProjectIndex + 1) % projects.length].image}
+                src={
+                  projects[(selectedProjectIndex + 1) % projects.length].image
+                }
                 alt={`${projects[(selectedProjectIndex + 1) % projects.length].title} preview`}
                 decoding="async"
                 className="absolute inset-0 w-full h-full object-contain rounded-lg z-0 scale-[0.79] translate-x-[25%] translate-y-[12%] opacity-50 brightness-70 shadow-2xl pointer-events-none"
               />
             )}
             {/* Current image on top */}
-            <img src={project.image} alt={`${project.title} preview`} decoding="async" className="relative w-full h-full object-contain rounded-lg z-10 shadow-lg" />
+            <img
+              src={project.image}
+              alt={`${project.title} preview`}
+              decoding="async"
+              className="relative w-full h-full object-contain rounded-lg z-10 shadow-lg"
+            />
             <div className="project-preview-links">
               {project.demo && (
-                <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <FaPlay size={11} /> Live Demo
                 </a>
               )}
               {project.github && (
-                <a href={project.github} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <SiGithub size={14} /> GitHub
                 </a>
               )}
@@ -168,32 +181,57 @@ const Project = () => {
           </div>
         </div>
 
-        <div className="project-switcher" role="group" aria-label="Project navigation">
+        <div
+          className="project-switcher"
+          role="group"
+          aria-label="Project navigation"
+        >
           <button
             className="project-nav-button"
-            onClick={() => handleSwitchProject((selectedProjectIndex - 1 + projectsData.length) % projectsData.length)}
+            onClick={() =>
+              handleSwitchProject(
+                (selectedProjectIndex - 1 + projectsData.length) %
+                  projectsData.length,
+              )
+            }
             aria-label="Previous project"
-          ><ChevronLeft size={16} /><span>prev</span></button>
-          <div className="project-progress" role="group" aria-label="Select project">
+          >
+            <ChevronLeft size={16} />
+            <span>prev</span>
+          </button>
+          <div
+            className="project-progress"
+            role="group"
+            aria-label="Select project"
+          >
             {projectsData.map((item, index) => (
               <button
                 key={item.id}
                 onClick={() => handleSwitchProject(index)}
-                className={index === selectedProjectIndex ? 'is-current' : ''}
+                className={index === selectedProjectIndex ? "is-current" : ""}
                 aria-label={`Select project ${index + 1}: ${item.title}`}
-                aria-current={index === selectedProjectIndex ? 'step' : undefined}
+                aria-current={
+                  index === selectedProjectIndex ? "step" : undefined
+                }
               />
             ))}
           </div>
           <button
             className="project-nav-button"
-            onClick={() => handleSwitchProject((selectedProjectIndex + 1) % projectsData.length)}
+            onClick={() =>
+              handleSwitchProject(
+                (selectedProjectIndex + 1) % projectsData.length,
+              )
+            }
             aria-label="Next project"
-          ><span>next</span><ChevronRight size={16} /></button>
+          >
+            <span>next</span>
+            <ChevronRight size={16} />
+          </button>
         </div>
 
         {/* Bottom Repositories Link */}
-            <div className="mt-4 sm:mt-5 flex items-center justify-center font-mono-code text-xs text-zinc-400">
+        <div className="mt-4 sm:mt-5 flex items-center justify-center font-mono-code text-xs text-zinc-400">
           <a
             href="https://github.com/aimanfazal?tab=repositories"
             target="_blank"
